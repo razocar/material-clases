@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material de clases · Prof. Dr. Rodrigo Azócar González</title>
+<style>
+  :root {
+    --ua: #b8322a;
+    --ua-deep: #7e1f1a;
+    --uah: #1f3a5f;
+    --uah-deep: #122440;
+    --paper: #f6f1e7;
+    --ink: #1d1a17;
+    --muted: #6b645b;
+    --line: #d9cfbf;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    padding: 2.2rem 1.5rem 1.2rem;
+    text-align: center;
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+
+  header h1 {
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  header h1 span {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.5em;
+    margin-top: 0.5rem;
+    letter-spacing: 0;
+  }
+
+  header p {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  /* Los dos campus son puertas: al acercar el cursor o enfocar una,
+     se abre y la otra se retira. */
+  main {
+    flex: 1;
+    display: flex;
+    gap: 0;
+    padding: 0 0 0;
+    min-height: 26rem;
+  }
+
+  .door {
+    position: relative;
+    flex: 1 1 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.2rem 2rem 2rem;
+    color: #fff;
+    text-decoration: none;
+    overflow: hidden;
+    transition: flex-grow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    outline-offset: -6px;
+  }
+
+  .door.ua { background: var(--ua); }
+  .door.uah { background: var(--uah); }
+
+  main:hover .door { flex-grow: 0.7; }
+  main .door:hover,
+  main .door:focus-visible { flex-grow: 1.6; }
+
+  /* El panel de la mascota visual: un recuadro de papel que gira al abrirse */
+  /* Los logos van directo sobre el color de cada puerta, sin recuadro */
+  .card {
+    align-self: flex-start;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    width: min(16rem, 80%);
+  }
+
+  .door:hover .card,
+  .door:focus-visible .card { transform: scale(1.04); }
+
+  .card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 11rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .card .wordmark {
+    display: none;
+    font-weight: 700;
+    font-size: 2rem;
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+
+  /* Si el logo aún no está en la carpeta, muestra el nombre en su lugar */
+  .card img.missing { display: none; }
+  .card img.missing + .wordmark { display: block; }
+
+  .door-body h2 {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1.1;
+    font-weight: 700;
+  }
+
+  .door-body p {
+    margin-top: 0.6rem;
+    font-size: 1.02rem;
+    opacity: 0.92;
+    max-width: 24rem;
+  }
+
+  .enter {
+    margin-top: 1.4rem;
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .door:hover .enter,
+  .door:focus-visible .enter {
+    background: #fff;
+    color: var(--ink);
+    border-color: #fff;
+  }
+
+  /* Aviso al pulsar mientras la plataforma no está lista */
+  #aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translate(-50%, 140%);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.8rem 1.2rem;
+    border-radius: 0.8rem;
+    font-size: 0.98rem;
+    transition: transform 0.4s ease;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  #aviso.visible { transform: translate(-50%, 0); }
+
+  footer {
+    text-align: center;
+    padding: 1.4rem 1rem 1.8rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    border-top: 1px solid var(--line);
+    margin-top: 2rem;
+  }
+
+  footer strong { color: var(--ink); font-weight: 600; }
+
+  /* Pantallas pequeñas: las puertas se apilan */
+  @media (max-width: 700px) {
+    main { flex-direction: column; }
+    main:hover .door { flex-grow: 1; }
+    main .door:hover,
+    main .door:focus-visible { flex-grow: 1.3; }
+    .door { padding: 1.8rem 1.4rem; min-height: 15rem; }
+    .card { width: min(12rem, 70%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+    }
+  }
+
+  .door:focus-visible,
+  .enter:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>
+    Material de clases
+    <span>Prof. Dr. Rodrigo Azócar González</span>
+  </h1>
+  <p>Elige tu universidad para entrar al espacio de tu curso.</p>
+</header>
+
+<main>
+  <a class="door ua" href="#" data-plataforma="Universidad Autónoma de Chile" aria-label="Entrar al material de la Universidad Autónoma de Chile">
+    <div class="card">
+      <img src="logos/ua-blanco.png" alt="Logo de la Universidad Autónoma de Chile">
+      <div class="wordmark">UA</div>
+    </div>
+    <div class="door-body">
+      <h2>Universidad Autónoma de Chile</h2>
+      <p>Material, lecturas y actividades de Trabajo Social.</p>
+      <span class="enter">Entrar</span>
+    </div>
+  </a>
+
+  <a class="door uah" href="#" data-plataforma="Universidad Alberto Hurtado" aria-label="Entrar al material de la Universidad Alberto Hurtado">
+    <div class="card">
+      <img src="logos/uah-blanco.png" alt="Logo de la Universidad Alberto Hurtado">
+      <div class="wordmark">UAH</div>
+    </div>
+    <div class="door-body">
+      <h2>Universidad Alberto Hurtado</h2>
+      <p>Material, lecturas y actividades de los cursos de Trabajo Social.</p>
+      <span class="enter">Entrar</span>
+    </div>
+  </a>
+</main>
+
+<footer>
+  <strong>Prof. Dr. Rodrigo Azócar González</strong><br>
+  Contacto: rodrigo.azocar@uautonoma.cl
+</footer>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+  // Mientras no existan las plataformas, cada puerta muestra un aviso
+  // en lugar de navegar. En marzo se reemplazará por la dirección de cada sitio.
+  const aviso = document.getElementById('aviso');
+  let temporizador;
+
+  document.querySelectorAll('.door').forEach((puerta) => {
+    puerta.addEventListener('click', (evento) => {
+      evento.preventDefault();
+      const nombre = puerta.dataset.plataforma;
+      aviso.textContent = 'El espacio de ' + nombre + ' estará disponible en marzo.';
+      aviso.classList.add('visible');
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => aviso.classList.remove('visible'), 3200);
+    });
+  });
+</script>
+
+</body>
+</html>
